@@ -194,10 +194,24 @@ export function buildTruck(scene: T.Scene) {
   box(body, rust, -1.278, 2.385, 1.5, 0.027, 0.429, 0.04)
   for (let i = 0; i < 3; i++) cyl(body, alum, -1.15, 2.288, 2.42 + i * 0.149, 0.046, 0.087, 10, 'x')
   box(body, ink, 1.144, 2.306, 1.871, 0.062, 0.67, 1.754, 0.026)
-  for (const z of [1.469, 2.271]) {
-    box(body, glass, 1.184, 2.304, z, 0.029, 0.56, 0.781)
-    box(body, '#4e6470', 1.206, 2.47, z, 0.013, 0.202, 0.781)
+  // The front pane slides over the fixed rear pane to serve the worktop.
+  const pane = group(body, 0, 0, 1.469)
+  for (const [node, x, z] of [
+    [pane, 1.234, 0],
+    [body, 1.184, 2.271],
+  ] as const) {
+    box(node, glass, x, 2.304, z, 0.029, 0.56, 0.781)
+    box(node, '#4e6470', x + 0.022, 2.47, z, 0.013, 0.202, 0.781)
+    box(node, ink, x + 0.028, 2.304, z - 0.385, 0.023, 0.561, 0.035)
   }
+  box(pane, metal, 1.267, 2.289, -0.318, 0.019, 0.117, 0.031)
+  batch(pane)
+  box(body, '#694839', 1.182, 2.304, 1.469, 0.01, 0.539, 0.754)
+  box(body, '#dfa65d', 1.194, 2.051, 1.469, 0.03, 0.045, 0.769)
+  box(body, trim, 1.193, 2.338, 1.63, 0.024, 0.281, 0.37)
+  box(body, '#ffcc7e', 1.21, 2.438, 1.63, 0.01, 0.068, 0.301)
+  cyl(body, cream, 1.19, 2.16, 1.242, 0.028, 0.168)
+  cyl(body, alum, 1.19, 2.25, 1.242, 0.031, 0.018)
   // Rear entry, service hatch and recovery trundle
   box(body, alum, 0.109, 2.036, 3.247, 0.837, 1.437, 0.051, 0.024)
   box(body, black, 0.109, 2.046, 3.284, 0.769, 1.377, 0.032)
@@ -287,6 +301,7 @@ export function buildTruck(scene: T.Scene) {
       g.rotation.set(0, (k * pi) / 2 - (a === -1 ? car.turn * 0.43 : 0), -car.spin * k, 'YXZ')
     }
     open = mix(open, +r.roof, slow)
+    pane.position.z = mix(pane.position.z, r.hatch ? 2.24 : 1.469, slow)
     roof.position.y = open * 0.875
     soft.scale.y = Math.max(0.001, open)
     door.rotation.y = mix(door.rotation.y, r.steps ? -2.03 : 0, slow)

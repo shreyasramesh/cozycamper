@@ -355,6 +355,10 @@ h1 i {
   }
 }
 
+.bar > div.pill {
+  display: inline-flex;
+  align-items: center;
+}
 .pill {
   padding: 0 19px;
   white-space: nowrap;

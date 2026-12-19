@@ -1,5 +1,7 @@
 # One Night in Utah
 
+[Play One Night in Utah](https://cozycamper.vercel.app)
+
 A short, playable 3D overlanding trip for desktop and touch browsers. Cedar Pass is a fictional Utah canyon with two campsites. Try Sunrise Rim for the view through the camper door or Juniper Grove for the trail to the overlook.
 
 ## Take the trip
@@ -7,7 +9,7 @@ A short, playable 3D overlanding trip for desktop and touch browsers. Cedar Pass
 1. Choose **Start trip**, pick a campsite and press **Hit the road**. Drive with the arrows or select **Cruise** to follow the route. Drag the scene to look around.
 2. Open **Truck → Tour → Start walkaround** to explore the vehicle. At the rear, pull the trundle out before the steps come down. In the last stop, try the bed without advancing the night.
 3. Stop in the clearing. The rear door frames your morning view, so park with that in mind. Choose **Make camp**. Follow the orange prompts to raise the roof, deploy the steps, unfold the awning and open the bamboo worktop.
-4. Make a skillet supper, light the portable fire pit and go inside. Extend the bed, sleep and watch the morning light come through the door. Pour coffee to finish.
+4. Slide the pass-through open for ingredients, make a skillet supper, light the portable fire pit and go inside. Extend the bed, sleep and watch the morning light come through the door. Pour coffee to finish.
 5. Walk and take pictures along the way. The journal keeps up to 16 recent photos, including automatic snapshots, with a download link for each. It saves photos and an unfinished trip in this browser's local storage when available. Clearing site data removes them.
 
 | Keyboard | Action |

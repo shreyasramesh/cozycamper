@@ -10,6 +10,7 @@ export const phases = {
   stairs: 0.48,
   shade: 0.57,
   board: 0.64,
+  produce: 0.68,
   prep: 0.72,
   fry: 0.85,
   supper: 0.94,
@@ -124,15 +125,20 @@ export function buildCamp(scene: T.Scene) {
   box(kitchen, mint, 0, 1.115, 0, 0.965, 0.155, 0.741, 0.045)
   box(kitchen, ink, 0, 1.187, 0, 0.895, 0.045, 0.68, 0.017)
   for (const x of [-0.303, 0.303]) cyl(kitchen, steel, x, 1.116, 0.372, 0.049, 0.056, 16, 'z')
-  box(kitchen, tan, 0.735, 1.071, 0, 0.459, 0.056, 0.62, 0.028)
+  const produce = group(yard)
+  produce.rotation.y = pi / 2
+  produce.scale.setScalar(0.74)
+  box(produce, tan, 0.735, 1.071, 0, 0.459, 0.056, 0.62, 0.028)
   for (const [x, z] of [
     [0.67, 0.15],
     [0.84, 0.045],
     [0.635, 0.005],
   ]) {
-    rock(kitchen, '#ef4422', x, 1.183, z, 0.087, 0.082, 0.087, true)
-    rock(kitchen, '#507434', x, 1.258, z, 0.047, 0.014, 0.032)
+    rock(produce, '#ef4422', x, 1.183, z, 0.087, 0.082, 0.087, true)
+    rock(produce, '#507434', x, 1.258, z, 0.047, 0.014, 0.032)
   }
+  for (const x of [0.659, 0.823]) rock(produce, '#fff4d6', x, 1.17, -0.161, 0.074, 0.071, 0.056, true)
+  batch(produce)
   // Lantern at the far end of the bench.
   cyl(kitchen, ink, -0.794, 1.087, -0.22, 0.123, 0.088)
   cyl(kitchen, bulb, -0.794, 1.234, -0.22, 0.091, 0.21)
@@ -342,6 +348,14 @@ export function buildCamp(scene: T.Scene) {
     kitchen.visible =
       r.board && ['prep', 'fry', 'supper', 'dusk', 'stars', 'coffee', 'brewed'].includes(stage)
     kitchen.position.y = 0.518 - (50 - (r.left + r.right) * 0.5) * 0.00293 + (r.right - r.left) * 0.00128
+    produce.visible = stage === 'produce' || stage === 'prep' || stage === 'fry'
+    const travel = stage === 'produce' ? smooth(0.32, 1, age) : 1
+    const lower = stage === 'produce' ? smooth(0.86, 1.56, age) : 1
+    produce.position.set(
+      mix(0.88, kitchen.position.x, travel),
+      kitchen.position.y + (1 - lower) * 0.94,
+      kitchen.position.z,
+    )
     lantern.intensity = r.porch ? 1.8 : 0.68
     blind.visible = bed.visible
     blind.position.y = 1.951 + (stage === 'dawn' ? smooth(0.03, 1.65, age) * 1.62 : 0)

@@ -384,6 +384,9 @@ function advance() {
         rig.board = true
         rig.lockers = false
         break
+      case 'produce':
+        rig.hatch = true
+        break
       case 'prep':
         rig.lockers = false
         break
@@ -397,6 +400,7 @@ function advance() {
         schedulePic('Last light', 0.84)
         break
       case 'stars':
+        rig.hatch = false
         rig.fire = true
         schedulePic('Under the stars', 2.1)
         break
@@ -904,7 +908,7 @@ function cameraPose(t: number, inside = false) {
     const a = spin + (coffee ? 1.03 : 1.76)
     local(cam, 1.57 + rad * Math.sin(a), (coffee ? 2.053 : 2.24) + tilt * 0.68, 1.84 + rad * Math.cos(a))
     fov = coffee ? 48 : 51
-  } else if (stage === 'board') orbit(1.51, 1.585, 1.91, 2.92, 1.38, 2.172)
+  } else if (stage === 'board' || stage === 'produce') orbit(1.51, 1.635, 1.82, 2.61, 1.38, 2.183)
   else if (stage === 'dusk' || stage === 'stars')
     orbit(2.09, 1.48, 2.46, 8.46, 0.58, stage === 'stars' ? 1.44 : 2.19)
   else if (stage === 'stairs') orbit(0.38, 1.61, 2.314, 7.34, 0.42, 2.683)

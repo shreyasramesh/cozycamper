@@ -23,6 +23,7 @@ export function baseRig() {
     awning: false,
     roof: false,
     board: false,
+    hatch: false,
     bed: false,
     trundle: false,
     lockers: false,

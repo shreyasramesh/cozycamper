@@ -103,7 +103,16 @@ export const instructions: Record<Stage, [string, string, string]> = {
     'Lower bamboo worktop',
     'Unlock the wide hatch beneath the pass-through window.',
   ],
-  board: ['Kitchen open', 'Set up stove', 'Take the portable stove from the driver-side storage bank.'],
+  board: [
+    'Kitchen open',
+    'Open pass-through',
+    'Slide the window open and bring the tomatoes and eggs out from the camper fridge.',
+  ],
+  produce: [
+    'Ingredients ready',
+    'Set up stove',
+    'Take the portable stove from the driver-side storage bank.',
+  ],
   prep: [
     'Skillet supper',
     'Sizzle tomatoes',
